@@ -1,0 +1,44 @@
+server:
+  port: 8080
+
+app:
+  kafka:
+    topic: orders
+
+#app:
+#  kafka:
+#    enabled: false
+spring:
+  application:
+    name: kafka-orders
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    #    bootstrap-servers: localhost:29092
+    consumer:
+      group-id: order_group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "me.nthquyen.project.kafka.entity"
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+  datasource:
+    url: jdbc:sqlserver://localhost:1433;databaseName=PetFishStore;encrypt=true;trustServerCertificate=true
+    username: nthquyen
+    password: nthquyen #Quyen190400!
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.SQLServer2012Dialect
+
+logging:
+  level:
+    org.springframework.kafka: INFO
